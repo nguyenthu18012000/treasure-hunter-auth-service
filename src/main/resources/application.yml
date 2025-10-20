@@ -13,4 +13,6 @@ eureka:
 
 jwt:
   secret: privateKey_it_is_short_so_I_add_some_characters
-  expiration: 1d
+  private-key-path: classpath:keys/private_key.pem
+  public-key-path: classpath:keys/public_key.pem
+  expiration: PT1H
