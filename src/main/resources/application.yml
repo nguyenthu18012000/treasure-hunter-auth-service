@@ -4,9 +4,13 @@ server:
 
 spring:
   application:
-    name: AuthService
+    name: auth-service
 
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+
+jwt:
+  secret: privateKey_it_is_short_so_I_add_some_characters
+  expiration: 1d
