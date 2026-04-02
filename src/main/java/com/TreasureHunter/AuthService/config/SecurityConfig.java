@@ -16,6 +16,7 @@ public class SecurityConfig {
     private static final List<String> PATHS_NO_AUTH = List.of(
             "/*/login",
             "/auth/register",
+            "/auth/refresh",
             "/swagger-ui.html",
             "/swagger-ui/**",
             "ws"

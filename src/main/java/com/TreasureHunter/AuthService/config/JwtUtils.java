@@ -1,5 +1,6 @@
 package com.TreasureHunter.AuthService.config;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.Data;
@@ -19,6 +20,7 @@ import java.sql.Date;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.Map;
 
 @Component
@@ -33,8 +35,11 @@ public class JwtUtils {
     @Value("${jwt.public-key-path}")
     private Resource publicKeyPath;
 
-    @Value("${jwt.expiration:PT1H}")
-    private Duration expiration;
+    @Value("${jwt.access-expiration:${jwt.expiration:PT1H}}")
+    private Duration accessExpiration;
+
+    @Value("${jwt.refresh-expiration:P7D}")
+    private Duration refreshExpiration;
 
     private PrivateKey privateKey;
     private PublicKey publicKey;
@@ -70,34 +75,51 @@ public class JwtUtils {
 
     /** ✅ Generate JWT (only if private key available) */
     public String generateToken(String subject, Map<String, Object> claims) {
+        return generateAccessToken(subject, claims);
+    }
+
+    /** ✅ Generate Access Token */
+    public String generateAccessToken(String subject, Map<String, Object> claims) {
+        return buildToken(subject, claims, accessExpiration, "access");
+    }
+
+    /** ✅ Generate Refresh Token */
+    public String generateRefreshToken(String subject, Map<String, Object> claims) {
+        return buildToken(subject, claims, refreshExpiration, "refresh");
+    }
+
+    /** ✅ Validate and parse JWT (use public key) */
+    public Claims validateAndGetClaims(String token) {
         loadKeys();
-        if (privateKey == null)
+        return Jwts.parser()
+                .verifyWith(publicKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
+    public boolean isRefreshToken(Claims claims) {
+        return "refresh".equals(claims.get("tokenType", String.class));
+    }
+
+    private String buildToken(String subject, Map<String, Object> claims, Duration expiration, String tokenType) {
+        loadKeys();
+        if (privateKey == null) {
             throw new IllegalStateException("Private key not available in this service");
+        }
 
         Instant now = Instant.now();
         Instant expiry = now.plus(expiration);
 
+        Map<String, Object> claimsWithType = new HashMap<>(claims);
+        claimsWithType.put("tokenType", tokenType);
+
         return Jwts.builder()
                 .setSubject(subject)
-                .addClaims(claims)
+                .addClaims(claimsWithType)
                 .setIssuedAt(Date.from(now))
                 .setExpiration(Date.from(expiry))
                 .signWith(privateKey, SignatureAlgorithm.RS256)
                 .compact();
     }
-
-    /** ✅ Validate and parse JWT (use public key) */
-//    public Claims validateAndGetClaims(String token) {
-//        loadKeys();
-//        try {
-//            Jws<Claims> parsed = Jwts.parserBuilder()
-//                    .setSigningKey(publicKey)
-//                    .build()
-//                    .parseClaimsJws(token);
-//            return parsed.getBody();
-//        } catch (Exception e) {
-//            log.warn("Invalid JWT: {}", e.getMessage());
-//            return null;
-//        }
-//    }
 }

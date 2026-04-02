@@ -1,5 +1,6 @@
 package com.TreasureHunter.AuthService.controller;
 
+import com.TreasureHunter.AuthService.dto.auth.RefreshTokenRequestDTO;
 import com.TreasureHunter.AuthService.service.AuthService;
 import com.TreasureHunter.CommonLib.constant.CommonConstant;
 import com.TreasureHunter.CommonLib.dto.request.auth.LoginRequestDTO;
@@ -22,7 +23,7 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<BaseResponse<Void>> register(
-            @Valid() @RequestBody() RegisterRequestDTO request
+            @Valid @RequestBody RegisterRequestDTO request
     ) {
         authService.register(request);
         BaseResponse<Void> response = new BaseResponse<>(
@@ -35,14 +36,26 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<BaseResponse<LoginResponseDTO>> login(
-            @RequestBody() LoginRequestDTO request
+            @RequestBody LoginRequestDTO request
     ) {
-        System.out.println("Login request received: " + request.getUsername() + ", " + request.getPassword());
         LoginResponseDTO loginResponse = authService.login(request);
         BaseResponse<LoginResponseDTO> response = new BaseResponse<>(
                 CommonConstant.RESPONSE_CODE.SUCCESS,
                 CommonConstant.RESPONSE_MESSAGE.SUCCESS,
                 loginResponse
+        );
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<BaseResponse<LoginResponseDTO>> refresh(
+            @Valid @RequestBody RefreshTokenRequestDTO request
+    ) {
+        LoginResponseDTO tokenPair = authService.refreshToken(request.getRefreshToken());
+        BaseResponse<LoginResponseDTO> response = new BaseResponse<>(
+                CommonConstant.RESPONSE_CODE.SUCCESS,
+                CommonConstant.RESPONSE_MESSAGE.SUCCESS,
+                tokenPair
         );
         return ResponseEntity.ok(response);
     }

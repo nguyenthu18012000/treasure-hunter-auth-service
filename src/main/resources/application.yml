@@ -16,3 +16,5 @@ jwt:
   private-key-path: classpath:keys/private_key.pem
   public-key-path: classpath:keys/public_key.pem
   expiration: PT1H
+  access-expiration: PT1H
+  refresh-expiration: P7D
