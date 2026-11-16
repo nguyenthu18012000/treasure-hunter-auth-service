@@ -1,13 +1,13 @@
-package com.TreasureHunter.AuthService.service.implement;
+package com.game.auth.service.implement;
 
-import com.TreasureHunter.AuthService.config.JwtUtils;
-import com.TreasureHunter.AuthService.service.AuthService;
-import com.TreasureHunter.CommonLib.dto.request.auth.LoginRequestDTO;
-import com.TreasureHunter.CommonLib.dto.request.auth.RegisterRequestDTO;
-import com.TreasureHunter.CommonLib.dto.response.auth.LoginResponseDTO;
-import com.TreasureHunter.CommonLib.dto.response.user.UserResponseDTO;
-import com.TreasureHunter.CommonLib.response.BaseResponse;
-import com.TreasureHunter.CommonLib.service.UserFeignClient;
+import com.game.auth.config.JwtUtils;
+import com.game.auth.service.AuthService;
+import com.game.common.dto.request.auth.LoginRequestDTO;
+import com.game.common.dto.request.auth.RegisterRequestDTO;
+import com.game.common.dto.response.auth.LoginResponseDTO;
+import com.game.common.dto.response.user.UserResponseDTO;
+import com.game.common.response.BaseResponse;
+import com.game.common.service.UserFeignClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

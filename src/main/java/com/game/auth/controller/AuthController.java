@@ -1,11 +1,11 @@
-package com.TreasureHunter.AuthService.controller;
+package com.game.auth.controller;
 
-import com.TreasureHunter.AuthService.service.AuthService;
-import com.TreasureHunter.CommonLib.constant.CommonConstant;
-import com.TreasureHunter.CommonLib.dto.request.auth.LoginRequestDTO;
-import com.TreasureHunter.CommonLib.dto.request.auth.RegisterRequestDTO;
-import com.TreasureHunter.CommonLib.dto.response.auth.LoginResponseDTO;
-import com.TreasureHunter.CommonLib.response.BaseResponse;
+import com.game.auth.service.AuthService;
+import com.game.common.constant.CommonConstant;
+import com.game.common.dto.request.auth.LoginRequestDTO;
+import com.game.common.dto.request.auth.RegisterRequestDTO;
+import com.game.common.dto.response.auth.LoginResponseDTO;
+import com.game.common.response.BaseResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

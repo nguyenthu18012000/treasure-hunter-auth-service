@@ -1,4 +1,4 @@
-package com.TreasureHunter.AuthService.config;
+package com.game.auth.config;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;

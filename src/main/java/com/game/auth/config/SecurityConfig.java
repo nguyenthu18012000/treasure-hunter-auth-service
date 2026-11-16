@@ -1,4 +1,4 @@
-package com.TreasureHunter.AuthService.config;
+package com.game.auth.config;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;

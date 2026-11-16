@@ -1,4 +1,4 @@
-package com.TreasureHunter.AuthService;
+package com.game.auth;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

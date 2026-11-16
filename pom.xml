@@ -8,11 +8,11 @@
 		<version>3.4.4</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.TreasureHunter</groupId>
+	<groupId>com.game</groupId>
 	<artifactId>AuthService</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>AuthService</name>
-	<description>Treasure hunter auth service</description>
+	<description>Auth service</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -102,8 +102,8 @@
 
 		<dependency>
 			<groupId>com.github.nguyenthu18012000</groupId>
-			<artifactId>treasure-hunter-common-lib</artifactId>
-			<version>1.0.8</version>
+			<artifactId>common-lib</artifactId>
+			<version>1.0.14-SNAPSHOT</version>
 		</dependency>
 
 		<dependency>
